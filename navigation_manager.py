@@ -30,7 +30,7 @@ class NavigationLevel:
     screen_id: str               # ID текущего экрана
     cursor_position: int = 0     # Позиция курсора
     scroll_offset: int = 0       # Смещение прокрутки
-    data: Dict = None            # Дополнительные данные
+    data: Optional[Dict] = None  # Дополнительные данные
     
     def __post_init__(self):
         if self.data is None:

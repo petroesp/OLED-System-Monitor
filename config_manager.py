@@ -7,7 +7,7 @@
 import yaml
 import logging
 from pathlib import Path
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -90,7 +90,7 @@ class ConfigManager:
             self.config = self.DEFAULT_CONFIG.copy()
             return self.config
     
-    def save(self, config: Dict[str, Any] = None) -> bool:
+    def save(self, config: 'Optional[Dict[str, Any]]' = None) -> bool:
         """
         Сохранение конфигурации в файл
         

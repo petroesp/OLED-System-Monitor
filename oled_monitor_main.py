@@ -12,6 +12,7 @@ import sys
 import os
 from threading import Thread, Event
 from pathlib import Path
+from typing import Optional, Dict, Any
 
 from config_manager import ConfigManager
 from oled_display import OLEDDisplay
@@ -223,11 +224,15 @@ class OLEDMonitorApp:
         if state in ['auto_rotate', 'manual_nav']:
             screen_data = self.screen_manager.get_current_screen(self.system_monitor)
             
-            # Добавляем индикаторы навигации
-            if screen_data and self.config.get('navigation', {}).get('show_indicators', True):
+            # Если screen_manager вернул None — используем запасной экран (гарантируем dict)
+            if not isinstance(screen_data, dict):
+                screen_data = {'title': 'OLED Monitor', 'lines': ['Loading...', '']}
+            
+            # Добавляем индикаторы навигации (если включены)
+            if self.config.get('navigation', {}).get('show_indicators', True):
                 enabled_screens = self.screen_manager.get_enabled_screens()
-                current_idx = nav_data['cursor_position']
-                total = len(enabled_screens)
+                current_idx = nav_data.get('cursor_position', 0)
+                total = len(enabled_screens) or 1
                 
                 # Индикатор позиции
                 position_indicator = f"[{current_idx+1}/{total}]"
@@ -238,8 +243,8 @@ class OLEDMonitorApp:
                 else:
                     mode_indicator = "⏸"
                 
-                # Модифицируем заголовок
-                title = screen_data['title']
+                # Модифицируем заголовок (безопасно берём title как строку)
+                title = str(screen_data.get('title', ''))
                 screen_data['title'] = f"◀{title[:11]}{position_indicator}▶"
             
             return screen_data
@@ -398,18 +403,20 @@ class OLEDMonitorApp:
     # ========================================================================
     # Анимации переходов
     # ========================================================================
-    
-    def _animate_transition(self, old_screen: dict, new_screen: dict):
+    def _animate_transition(self, old_screen: Optional[dict], new_screen: dict):
         """
         Анимированный переход между экранами
         
         Args:
-            old_screen: данные старого экрана
+            old_screen: данные старого экрана (может быть None)
             new_screen: данные нового экрана
         """
         if not self.oled_display or not old_screen:
             return
-        
+
+        # Уточняем тип для статического анализатора после проверки
+        assert old_screen is not None
+
         transition_type = self.transition_type
         speed = self._get_transition_speed()
         
@@ -423,6 +430,7 @@ class OLEDMonitorApp:
             elif transition_type == 'none':
                 pass  # Без анимации
         except Exception as e:
+            logger.error(f"Ошибка анимации: {e}")
             logger.error(f"Ошибка анимации: {e}")
     
     def _get_transition_speed(self) -> int:

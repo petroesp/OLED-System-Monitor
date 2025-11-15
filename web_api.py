@@ -6,7 +6,7 @@ Flask REST API для мониторинга и контроля
 
 import logging
 from flask import Flask, jsonify, request
-from typing import Dict, Any
+from typing import Dict, Any, Callable, Optional
 from system_monitor import SystemMonitor
 from screen_manager import ScreenManager
 from config_manager import ConfigManager
@@ -23,7 +23,7 @@ class WebAPI:
         system_monitor: SystemMonitor,
         screen_manager: ScreenManager,
         config_manager: ConfigManager,
-        on_reload: callable = None
+        on_reload: 'Optional[Callable[[], Any]]' = None
     ):
         """
         Инициализация Web API

@@ -1,0 +1,98 @@
+# OLED System Monitor - Конфигурация
+# Версия с поддержкой 3 кнопок навигации
+
+# Общие настройки
+rotate_seconds: 10           # Интервал автопереключения экранов (секунды)
+auto_rotate: true            # Автоматическая ротация экранов
+
+# I2C настройки дисплея
+i2c_bus: 0                   # Номер I2C шины (обычно 0)
+i2c_address: 0x3C            # I2C адрес дисплея SSD1306
+
+# Настройки кнопок (3 кнопки: LEFT, OK, RIGHT)
+buttons:
+  left:
+    gpiochip: "gpiochip0"    # GPIO чип
+    line: 17                 # GPIO пин для кнопки LEFT
+  ok:
+    gpiochip: "gpiochip0"
+    line: 27                 # GPIO пин для кнопки OK
+  right:
+    gpiochip: "gpiochip0"
+    line: 22                 # GPIO пин для кнопки RIGHT
+
+# Web API
+web_api_port: 8080           # Порт Web API сервера
+
+# Настройки дисплея
+display:
+  contrast: 80               # Контрастность (0-100)
+  invert: false             # Инверсия цветов
+  flip: false               # Поворот дисплея на 180°
+  transition: fade          # Тип анимации: none, fade, slide_left, slide_right
+  transition_speed: medium  # Скорость анимации: fast, medium, slow
+
+# Настройки навигации
+navigation:
+  smooth_transitions: true   # Плавные переходы между экранами
+  show_indicators: true      # Показывать индикаторы (стрелки, позиции)
+  auto_return_timeout: 30    # Возврат к авто-ротации через N секунд бездействия (0=отключено)
+
+# Список экранов
+screens:
+  - id: cpu
+    enabled: true
+    order: 1
+    
+  - id: memory
+    enabled: true
+    order: 2
+    
+  - id: disk
+    enabled: true
+    order: 3
+    
+  - id: network
+    enabled: true
+    order: 4
+    
+  - id: temperature
+    enabled: false
+    order: 5
+    
+  - id: vpn
+    enabled: false
+    order: 6
+    
+  - id: smart
+    enabled: false
+    order: 7
+    
+  - id: uptime
+    enabled: true
+    order: 8
+    
+  - id: system_overview
+    enabled: false
+    order: 9
+    
+  - id: ip_detailed
+    enabled: false
+    order: 10
+    
+  # Специальный экран для настроек
+  - id: settings
+    enabled: true
+    order: 99            # Всегда последний
+
+# Логирование
+logging:
+  level: INFO              # DEBUG, INFO, WARNING, ERROR
+  file: /var/log/oled_monitor.log  # Файл логов (опционально)
+
+# Расширенные настройки
+advanced:
+  enable_web_api: true     # Включить Web API
+  enable_button_handler: true  # Включить обработку кнопок
+  save_state_on_exit: true     # Сохранять состояние при выходе
+  restore_state_on_start: true # Восстанавливать состояние при запуске

@@ -89,9 +89,9 @@ class ButtonHandler:
         
         # Времена нажатий
         self.press_times = {
-            ButtonType.LEFT: 0,
-            ButtonType.OK: 0,
-            ButtonType.RIGHT: 0,
+            ButtonType.LEFT: 0.0,
+            ButtonType.OK: 0.0,
+            ButtonType.RIGHT: 0.0,
         }
         
         if GPIO_AVAILABLE:
@@ -231,40 +231,39 @@ class ButtonHandler:
                 logger.info(f"Длинное нажатие: {button_type.value}")
                 
                 callback_name = f"{button_type.value}_long"
-                if callback_name in self.callbacks and self.callbacks[callback_name]:
+                cb = self.callbacks.get(callback_name)
+                if callable(cb):
                     try:
-                        self.callbacks[callback_name]()
+                        cb()
                     except Exception as e:
                         logger.error(f"Ошибка в callback {callback_name}: {e}")
+                else:
+                    logger.debug(f"Нет вызываемого callback для {callback_name}")
                 break
-            
-            time.sleep(0.01)
-        
         # Короткое нажатие
         if not is_long:
             logger.info(f"Короткое нажатие: {button_type.value}")
             
             callback_name = f"{button_type.value}_click"
-            if callback_name in self.callbacks and self.callbacks[callback_name]:
+            cb = self.callbacks.get(callback_name)
+            if callable(cb):
                 try:
-                    self.callbacks[callback_name]()
+                    cb()
                 except Exception as e:
                     logger.error(f"Ошибка в callback {callback_name}: {e}")
+            else:
+                logger.debug(f"Нет вызываемого callback для {callback_name}")
     
     def _handle_combo(self, combo_name: str):
-        """
-        Обработка комбинации кнопок
-        
-        Args:
-            combo_name: название комбинации
-        """
-        logger.info(f"Комбинация кнопок: {combo_name}")
-        
-        if combo_name in self.callbacks and self.callbacks[combo_name]:
+        #  Обработка комбинации кнопок
+        cb = self.callbacks.get(combo_name)
+        if callable(cb):
             try:
-                self.callbacks[combo_name]()
+                cb()
             except Exception as e:
                 logger.error(f"Ошибка в callback {combo_name}: {e}")
+        else:
+            logger.debug(f"Нет вызываемого callback для {combo_name}")
         
         # Ожидание отпускания всех кнопок
         while any(self._read_all_buttons().values()):
@@ -358,7 +357,7 @@ class ButtonHandler:
 
 
 # Mock версия для тестирования без GPIO
-class ButtonHandlerMock:
+class ButtonHandlerMock(ButtonHandler):
     """Заглушка обработчика кнопок"""
     
     def __init__(self, *args, **kwargs):
