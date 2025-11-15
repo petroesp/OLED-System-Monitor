@@ -1,0 +1,377 @@
+# OLED System Monitor - Профили конфигурации
+# Выберите подходящий профиль и скопируйте в /etc/oled_monitor/config.yaml
+
+# ============================================================================
+# ПРОФИЛЬ 1: БАЗОВЫЙ (по умолчанию)
+# Рекомендуется для большинства пользователей
+# Показывает основные системные метрики
+# ============================================================================
+profile_basic:
+  rotate_seconds: 10
+  auto_rotate: true
+  i2c_bus: 0
+  i2c_address: 0x3C
+  button_gpiochip: "gpiochip0"
+  button_line: 17
+  web_api_port: 8080
+  screens:
+    - id: cpu              # Загрузка CPU и температура
+      enabled: true
+    - id: memory           # Использование RAM
+      enabled: true
+    - id: disk             # Диск и I/O активность
+      enabled: true
+    - id: network          # IP и сетевая активность
+      enabled: true
+    - id: uptime           # Время работы системы
+      enabled: true
+
+# ============================================================================
+# ПРОФИЛЬ 2: ПОЛНЫЙ МОНИТОРИНГ
+# Для продвинутых пользователей
+# Показывает все доступные метрики
+# ============================================================================
+profile_full:
+  rotate_seconds: 8
+  auto_rotate: true
+  i2c_bus: 0
+  i2c_address: 0x3C
+  button_gpiochip: "gpiochip0"
+  button_line: 17
+  web_api_port: 8080
+  screens:
+    - id: cpu
+      enabled: true
+    - id: temperature      # Детальная температура
+      enabled: true
+    - id: memory
+      enabled: true
+    - id: disk
+      enabled: true
+    - id: network
+      enabled: true
+    - id: ip_detailed      # Локальный и публичный IP
+      enabled: true
+    - id: vpn              # VPN статус
+      enabled: true
+    - id: smart            # SMART диска
+      enabled: true
+    - id: uptime
+      enabled: true
+
+# ============================================================================
+# ПРОФИЛЬ 3: СЕРВЕРНЫЙ
+# Для мониторинга серверов
+# Акцент на производительности и доступности
+# ============================================================================
+profile_server:
+  rotate_seconds: 12
+  auto_rotate: true
+  i2c_bus: 0
+  i2c_address: 0x3C
+  button_gpiochip: "gpiochip0"
+  button_line: 17
+  web_api_port: 8080
+  screens:
+    - id: system_overview  # Общий обзор
+      enabled: true
+    - id: cpu
+      enabled: true
+    - id: memory
+      enabled: true
+    - id: disk
+      enabled: true
+    - id: network
+      enabled: true
+    - id: smart            # Важно для серверов
+      enabled: true
+    - id: uptime           # Показатель стабильности
+      enabled: true
+
+# ============================================================================
+# ПРОФИЛЬ 4: МИНИМАЛЬНЫЙ
+# Для энергосбережения и минимальной нагрузки
+# Только самые важные метрики
+# ============================================================================
+profile_minimal:
+  rotate_seconds: 15
+  auto_rotate: true
+  i2c_bus: 0
+  i2c_address: 0x3C
+  button_gpiochip: "gpiochip0"
+  button_line: 17
+  web_api_port: 8080
+  screens:
+    - id: system_overview  # Объединенный экран
+      enabled: true
+    - id: cpu
+      enabled: true
+    - id: memory
+      enabled: true
+    - id: uptime
+      enabled: true
+
+# ============================================================================
+# ПРОФИЛЬ 5: VPN GATEWAY
+# Для устройств, работающих как VPN шлюзы
+# Акцент на сетевых функциях
+# ============================================================================
+profile_vpn_gateway:
+  rotate_seconds: 10
+  auto_rotate: true
+  i2c_bus: 0
+  i2c_address: 0x3C
+  button_gpiochip: "gpiochip0"
+  button_line: 17
+  web_api_port: 8080
+  screens:
+    - id: network          # Основной интерфейс
+      enabled: true
+    - id: vpn              # VPN статус (приоритет)
+      enabled: true
+    - id: ip_detailed      # IP адреса
+      enabled: true
+    - id: cpu              # Производительность
+      enabled: true
+    - id: memory
+      enabled: true
+    - id: uptime           # Стабильность соединения
+      enabled: true
+
+# ============================================================================
+# ПРОФИЛЬ 6: ДОМАШНИЙ СЕРВЕР
+# Для домашних медиа-серверов, NAS и т.д.
+# Баланс между мониторингом и информативностью
+# ============================================================================
+profile_home_server:
+  rotate_seconds: 10
+  auto_rotate: true
+  i2c_bus: 0
+  i2c_address: 0x3C
+  button_gpiochip: "gpiochip0"
+  button_line: 17
+  web_api_port: 8080
+  screens:
+    - id: cpu
+      enabled: true
+    - id: memory
+      enabled: true
+    - id: temperature      # Важно в закрытом корпусе
+      enabled: true
+    - id: disk             # Критично для NAS
+      enabled: true
+    - id: smart            # Здоровье дисков
+      enabled: true
+    - id: network
+      enabled: true
+    - id: uptime
+      enabled: true
+
+# ============================================================================
+# ПРОФИЛЬ 7: РЕЖИМ ОТЛАДКИ
+# Для диагностики и тестирования
+# Быстрое переключение экранов
+# ============================================================================
+profile_debug:
+  rotate_seconds: 5      # Быстрое переключение
+  auto_rotate: true
+  i2c_bus: 0
+  i2c_address: 0x3C
+  button_gpiochip: "gpiochip0"
+  button_line: 17
+  web_api_port: 8080
+  screens:
+    - id: cpu
+      enabled: true
+    - id: temperature
+      enabled: true
+    - id: memory
+      enabled: true
+    - id: disk
+      enabled: true
+    - id: network
+      enabled: true
+    - id: ip_detailed
+      enabled: true
+    - id: vpn
+      enabled: true
+    - id: smart
+      enabled: true
+    - id: uptime
+      enabled: true
+    - id: system_overview
+      enabled: true
+
+# ============================================================================
+# ПРОФИЛЬ 8: ТОЛЬКО CPU И ПАМЯТЬ
+# Ультра-минималистичный профиль
+# Для мониторинга только процессора и памяти
+# ============================================================================
+profile_cpu_mem_only:
+  rotate_seconds: 8
+  auto_rotate: true
+  i2c_bus: 0
+  i2c_address: 0x3C
+  button_gpiochip: "gpiochip0"
+  button_line: 17
+  web_api_port: 8080
+  screens:
+    - id: cpu
+      enabled: true
+    - id: memory
+      enabled: true
+
+# ============================================================================
+# ПРОФИЛЬ 9: СЕТЕВОЙ МОНИТОРИНГ
+# Для устройств с акцентом на сетевых функциях
+# Роутеры, файрволы, прокси-серверы
+# ============================================================================
+profile_network_focus:
+  rotate_seconds: 10
+  auto_rotate: true
+  i2c_bus: 0
+  i2c_address: 0x3C
+  button_gpiochip: "gpiochip0"
+  button_line: 17
+  web_api_port: 8080
+  screens:
+    - id: network
+      enabled: true
+    - id: ip_detailed
+      enabled: true
+    - id: vpn
+      enabled: true
+    - id: cpu              # Производительность сети
+      enabled: true
+    - id: memory           # Для буферов
+      enabled: true
+    - id: uptime
+      enabled: true
+
+# ============================================================================
+# ПРОФИЛЬ 10: ХРАНИЛИЩЕ ДАННЫХ
+# Для NAS, файловых серверов
+# Акцент на дисках и I/O
+# ============================================================================
+profile_storage:
+  rotate_seconds: 12
+  auto_rotate: true
+  i2c_bus: 0
+  i2c_address: 0x3C
+  button_gpiochip: "gpiochip0"
+  button_line: 17
+  web_api_port: 8080
+  screens:
+    - id: disk             # Основной приоритет
+      enabled: true
+    - id: smart            # Здоровье дисков
+      enabled: true
+    - id: cpu              # I/O нагрузка
+      enabled: true
+    - id: memory           # Кэш файловой системы
+      enabled: true
+    - id: network          # Сетевой доступ
+      enabled: true
+    - id: temperature      # Перегрев дисков
+      enabled: true
+    - id: uptime
+      enabled: true
+
+# ============================================================================
+# ПРОФИЛЬ 11: ДЕМОНСТРАЦИОННЫЙ
+# Для презентаций и демонстраций
+# Средний интервал, все экраны включены
+# ============================================================================
+profile_demo:
+  rotate_seconds: 7
+  auto_rotate: true
+  i2c_bus: 0
+  i2c_address: 0x3C
+  button_gpiochip: "gpiochip0"
+  button_line: 17
+  web_api_port: 8080
+  screens:
+    - id: system_overview
+      enabled: true
+    - id: cpu
+      enabled: true
+    - id: temperature
+      enabled: true
+    - id: memory
+      enabled: true
+    - id: disk
+      enabled: true
+    - id: network
+      enabled: true
+    - id: ip_detailed
+      enabled: true
+    - id: vpn
+      enabled: true
+    - id: smart
+      enabled: true
+    - id: uptime
+      enabled: true
+
+# ============================================================================
+# ИНСТРУКЦИИ ПО ПРИМЕНЕНИЮ ПРОФИЛЯ
+# ============================================================================
+# 
+# 1. Выберите нужный профиль из списка выше
+# 
+# 2. Скопируйте содержимое профиля (без строки "profile_xxx:")
+# 
+# 3. Вставьте в файл /etc/oled_monitor/config.yaml
+# 
+# 4. Перезапустите службу:
+#    sudo systemctl restart oled_monitor.service
+# 
+# 5. Проверьте логи:
+#    sudo journalctl -u oled_monitor.service -f
+# 
+# ============================================================================
+
+# ============================================================================
+# НАСТРОЙКА КАСТОМНОГО ПРОФИЛЯ
+# ============================================================================
+#
+# Вы можете создать свой профиль, комбинируя параметры:
+#
+# rotate_seconds: 1-60     # Интервал переключения (секунды)
+# auto_rotate: true/false  # Автоматическое переключение
+# i2c_bus: 0-7            # Номер I2C шины (обычно 0)
+# i2c_address: 0x3C       # I2C адрес дисплея
+# button_line: 0-27       # GPIO пин кнопки
+# web_api_port: 1024-65535 # Порт Web API
+#
+# Доступные экраны:
+# - cpu              : Загрузка CPU и температура
+# - temperature      : Детальная температура
+# - memory           : Использование RAM
+# - disk             : Диск и I/O
+# - network          : IP и трафик
+# - ip_detailed      : Локальный и публичный IP
+# - vpn              : VPN статус (WireGuard)
+# - smart            : SMART диска
+# - uptime           : Время работы
+# - system_overview  : Общий обзор системы
+#
+# ============================================================================
+
+# Пример кастомного профиля:
+profile_custom:
+  rotate_seconds: 10
+  auto_rotate: true
+  i2c_bus: 0
+  i2c_address: 0x3C
+  button_gpiochip: "gpiochip0"
+  button_line: 17
+  web_api_port: 8080
+  screens:
+    # Добавьте нужные экраны с enabled: true
+    - id: cpu
+      enabled: true
+    - id: memory
+      enabled: true
+    # Закомментируйте или установите enabled: false для ненужных экранов
+    - id: disk
+      enabled: false
